@@ -51,6 +51,7 @@ help:
 	  'make check-edit / dry-run-edit  Kiem tra hoac xuat graph Qwen' \
 	  'make check     Kiem tra node/model, khong render' \
 	  'make dry-run   Xuat workflow, khong lien he server' \
+	  'make character-sheet / check-character / dry-run-character  Tao bo anh nhan vat' \
 	  'make test      Chay unit tests' \
 	  'make resume PROMPT_ID=...  Cho/tai tac vu da submit' \
 	  '' \
@@ -162,3 +163,33 @@ check-edit:
 
 dry-run-edit:
 	$(call run_edit,--dry-run)
+
+# Character reference generation. Independent dimensions from video presets.
+CHARACTER_NAME ?= Linh An
+CHARACTER_PRESET ?= core
+CHARACTER_VIEWS ?=
+CHARACTER_WIDTH ?= 512
+CHARACTER_HEIGHT ?= 768
+CHARACTER_RESOLUTION ?= 512
+CHARACTER_OUTPUT ?= outputs/linh_an_character
+export CHARACTER_NAME CHARACTER_PRESET CHARACTER_VIEWS CHARACTER_WIDTH CHARACTER_HEIGHT CHARACTER_RESOLUTION CHARACTER_OUTPUT
+.PHONY: character-sheet check-character dry-run-character
+
+define run_character
+	@set -- --url "$$URL" --image "$$IMAGE" --name "$$CHARACTER_NAME" \
+	  --preset "$$CHARACTER_PRESET" --width "$$CHARACTER_WIDTH" --height "$$CHARACTER_HEIGHT" \
+	  --resolution "$$CHARACTER_RESOLUTION" --seed "$$SEED" --steps "$$QWEN_STEPS" \
+	  --timeout "$$TIMEOUT" --output-dir "$$CHARACTER_OUTPUT"; \
+	if [ -n "$$OUTPUT_DIR" ]; then set -- "$$@" --output-dir "$$OUTPUT_DIR"; fi; \
+	if [ -n "$$CHARACTER_VIEWS" ]; then set -f; set -- "$$@" --views $$CHARACTER_VIEWS; fi; \
+	"$$PYTHON" scripts/character_sheet.py "$$@" $(1)
+endef
+
+character-sheet:
+	$(call run_character,)
+
+check-character:
+	$(call run_character,--check)
+
+dry-run-character:
+	$(call run_character,--dry-run)
