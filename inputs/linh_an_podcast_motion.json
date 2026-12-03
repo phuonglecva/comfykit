@@ -1,0 +1,35 @@
+{
+  "common": "Real-time photorealistic podcast footage of Linh An, the same adult Vietnamese woman as the reference. Preserve her face, round dark eyeglasses, long dark hair, necklace, rings, navy pinstripe blazer, light top and leopard-pattern trousers. She remains comfortably seated cross-legged in exactly the reference position, with a silver tablet supported on her thighs by her left hand. The knees, shins and tablet maintain the same relative positions throughout. The movement comes mainly from natural speech articulation, occasional blinking, breathing, a very slight head movement and an occasional small right-hand gesture. Her upper body stays centered over her hips. Begin from the exact pose of the supplied frame and continue the conversation without repositioning her body. The right elbow stays near the body, with relaxed fingers. Keep the cream sofa, off-white pillow, beige ribbed cushion, cream wall molding and honey-brown woven rattan screen fixed in the same places. Maintain soft warm daylight and realistic contact shadows. Only loose hair tips, blazer fabric at her chest and cushion contact respond subtly to breathing or the small arm movement. Camera locked at eye level; stable room geometry and natural skin texture. Calm ordinary conversation, subtle expression, no performance or energetic presenting. No text or graphics.",
+  "negative": "Different person, identity drift, face morphing, eyeglasses warping, missing glasses, changing outfit, disappearing jewelry, changing tablet shape, tablet bending, extra hands, extra fingers, fused fingers, broken wrists, disconnected limbs, floating crossed legs, unnatural joint rotation, exaggerated gesticulation, repeated pointing, wagging index finger, rhythmic hand waving, repetitive head nodding, head bobbing, body rocking, shoulder bouncing, twitching, jittery fingers, sudden pose jumps, frozen mouth, frozen facial expression, exaggerated lip movements, repetitive blinking, forced broad grin, plastic skin, facial flicker, temporal smearing, background breathing, moving rattan screen, bending wall molding, swimming cushion textures, artificial wind, pulsing light, camera motion, zoom, cuts, captions, subtitles, watermark., uncrossing legs, recrossing legs, lifting knees, changing seated position, revealing feet, scooting backwards, leaning forward, leaning backwards, standing up, large body movements, hair blowing in wind, making an OK sign, constantly raising eyebrows, wide staring eyes",
+  "shots": [
+    {
+      "beat": "Playful opening and introduction, 0-4.5s",
+      "direction": "She begins with the right hand already raised near chest height as in the original photo. As she says the playful opening question, her index finger softens from pointing into a relaxed half-open hand; she lowers that hand a few centimeters in one unhurried motion. A slight eyebrow lift and a small amused smile accompany the question. When introducing herself she makes brief steady eye contact, with one tiny chin dip. Her left hand continues to hold the tablet. Her crossed legs remain comfortably supported. End with her raised hand lower and relaxed, ready for the next sentence."
+    },
+    {
+      "beat": "Reporting the source and traffic delay, 4.5-11.333s",
+      "direction": "She calmly cites the source and the delay. During the phrase about one to two hours, her right wrist rotates slightly into a relaxed open-hand gesture near her chest. The elbow stays at her side. This happens once and the hand settles a little lower afterwards. Her torso, tablet and crossed legs remain in their original position, with a still lower body. A small ordinary blink and natural speaking expressions; no forward lean or large smile."
+    },
+    {
+      "beat": "Crowded even early in the week, 11.333-16.875s",
+      "direction": "Keep both hands quiet near the lap and tablet throughout this sentence. On the surprising point that it is crowded even early in the week, her eyebrows lift slightly and she gives one small questioning head tilt, then returns naturally to center. She briefly narrows her eyes with conversational emphasis when naming the roads. Natural jaw motion, breathing and a single ordinary blink keep the face alive while her hands rest. The blazer sleeve and a few hair strands settle after the preceding gesture."
+    },
+    {
+      "beat": "Explaining the twelve-to-fourteen-hour peak, 16.875-24.5s",
+      "direction": "She explains the twelve-to-fourteen-hour period calmly. Her right palm opens slightly and turns upward a few centimeters below her chest once, then eases back toward her lap. Keep the fingers relaxed without counting or tapping. Left hand holds the tablet steadily. Her head remains centered, shoulders relaxed; legs and hips remain settled in the same cross-legged position. A small natural blink during the pause. No leaning, repositioning or repeating gestures."
+    },
+    {
+      "beat": "A thoughtful pause about leaving room in the schedule, 24.5-27.75s",
+      "direction": "A small visible breath relaxes her expression while she says the schedule needs breathing room. Both hands stay quiet in their incoming positions, without a new gesture. There is a slight chin dip and a natural blink. Breathing gently moves the fabric at her chest. The tablet, crossed legs and cushions stay in the same positions. Keep this moment thoughtful and understated."
+    },
+    {
+      "beat": "Practical advice, 27.75-32.958s",
+      "direction": "She gives the practical advice in a reassuring tone. Her right hand briefly opens palm-down just above her lap for one gentle calming gesture, then rests on the tablet's near edge. No finger pointing or admonishing movement. She gives a single slight nod near the end of the advice, with relaxed shoulders. Fingers make light believable contact with the tablet; maintain five fingers and stable tablet geometry. Her left hand and crossed legs continue supporting it without fidgeting."
+    },
+    {
+      "beat": "Inviting the viewer to respond, 32.958-38s",
+      "direction": "Asking the viewer's preference, she opens her right hand a little with palm angled upward near her lap, inviting a reply without reaching at the lens. Her head tilts slightly to one side and she holds warm eye contact. She lets the hand settle back onto the tablet before the final words. Finish with closed lips and a small genuine smile, shoulders relaxed, hands and crossed legs comfortably resting. Quiet breathing and tiny hair settling continue through the last half second; do not freeze the whole body."
+    }
+  ],
+  "seed_base": 2100
+}
