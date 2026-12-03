@@ -204,3 +204,22 @@ Mỗi lần chạy lưu `workflow_api.json`, `submission.json`, `history.json`, 
 - Hai ảnh, chuyển blazer từ ảnh tham chiếu: server `success`, prompt ID `cbbba26b-6a3c-4a6d-9e6e-ff54454cb7f7`; ảnh `outputs/qwen_edit_two_images_e2e/01_qwen_edit_two_images_e2e_00001.png`. Blazer đã được chuyển nhưng model cũng thay đổi tư thế tay và thêm vật thể từ ảnh tham chiếu; việc giữ nguyên các chi tiết ngoài trang phục chưa hoàn hảo.
 - Đã chạy lại `--resume` để kiểm tra chờ/tải tác vụ cũ. Hai thư mục có `verification.json` ghi kích thước PNG và SHA-256. Đã xem trực tiếp cả hai ảnh kết quả.
 - Toàn bộ 20 unit test pass, gồm 5 test mới cho graph Qwen, hai ảnh, enhancer, validation và tải ảnh. Check model/node và Makefile dry-run cũng pass.
+
+## Character sheet từ một ảnh (Linh An)
+
+Mỗi góc nhìn được render bằng Qwen Image 2.1 từ **cùng ảnh gốc**, không nối tiếp ảnh sinh trước. Preset `core` gồm 12 ảnh (5 góc mặt, 4 biểu cảm, 1 bán thân, 2 toàn thân); `full` gồm 18 ảnh. Các ảnh là ứng viên tham chiếu, cần duyệt danh tính/thân hình thủ công; một ảnh gốc không xác định được chính xác các góc khuất hoặc toàn thân.
+
+```bash
+make install
+make check-character
+make character-sheet CHARACTER_VIEWS='front profile_left profile_right'
+make character-sheet
+make character-sheet CHARACTER_PRESET=full
+# Hoặc chạy trực tiếp với ảnh khác:
+python scripts/character_sheet.py --image inputs/reference.png --preset full \
+  --resolution 512 --width 512 --height 768 --output-dir outputs/linh_an_character
+```
+
+Mặc định dùng `inputs/reference.png`, Qwen 25 steps, encoder 512, ảnh đầu ra 512×768, seed 42 (+ chỉ số view), chạy từng job. `make dry-run-character` chỉ xuất JSON; `make check-character` kiểm tra node/model không upload/render. Tùy chỉnh `CHARACTER_WIDTH=768 CHARACTER_HEIGHT=1024 CHARACTER_RESOLUTION=768` nếu GPU đủ VRAM. Chạy lại cùng lệnh và thư mục để bỏ qua PNG đã kiểm tra checksum, hoặc chờ job đã submit; có thể mở rộng từ core sang full hoặc chọn subset. Nếu thay ảnh, seed, model, kích thước hoặc workflow, dùng thư mục mới. Job đã thất bại cần thư mục mới để thử lại; không chạy đồng thời hai client trên cùng thư mục. Không có tự động xác nhận nhận diện hoặc tự retry OOM.
+
+Output: `source.png` (hoặc jpg/webp), `views/<view>/reference.png`, `character_sheet.png` (contact sheet có nhãn), `character.json` (đường dẫn tương đối, checksum, prompt ID và trạng thái candidate), `run.json`, workflow/submission/history/result của từng góc. Dùng từng PNG riêng làm input A2V/I2V sau khi duyệt. Không cần ghép collage cho model.
